@@ -1,0 +1,30 @@
+:root {
+    --bg-main: #020617;
+    --bg-grad-top: #111827;
+    --text-main: #e5e7eb;
+}
+
+body.bg-body-custom {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, var(--bg-grad-top), var(--bg-main));
+    color: var(--text-main);
+}
+
+/* Secciones (tabs manuales) */
+.section-page {
+    display: none;
+}
+.section-page.active {
+    display: block;
+}
+
+/* Ajustes menores */
+pre {
+    white-space: pre-wrap;
+}
+
+/* Botones de sección seleccionados */
+.nav-section-btn.active {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}

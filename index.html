@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>NumLab Web – Métodos Numéricos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    />
+
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-body-custom text-light">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-semibold" href="#">
+            NumLab Web
+        </a>
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarContent"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div
+            class="collapse navbar-collapse justify-content-end"
+            id="navbarContent"
+        >
+            <span class="navbar-text small text-secondary">
+                Proyecto final – Métodos Numéricos
+            </span>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+    <!-- INTRO -->
+    <section class="mb-4">
+        <div class="row g-3 align-items-center">
+            <div class="col-lg-7">
+                <h1 class="h3 mb-2">Laboratorio de Métodos Numéricos</h1>
+                <p class="text-secondary mb-2">
+                    Aplicación web interactiva con ejemplos prácticos de:
+                </p>
+                <ul class="text-secondary small mb-2">
+                    <li>Raíces de ecuaciones no lineales (punto de equilibrio).</li>
+                    <li>Sistemas lineales (planificación de producción).</li>
+                    <li>Ecuaciones diferenciales (enfriamiento de un café).</li>
+                </ul>
+                <p class="text-secondary small mb-0">
+                    En cada sección se muestra el <strong>enunciado completo</strong>,
+                    el <strong>modelo matemático</strong>, la
+                    <strong>solución exacta</strong> y la
+                    <strong>aproximación por métodos numéricos</strong>.
+                </p>
+            </div>
+            <div class="col-lg-5">
+                <div class="p-3 rounded-3 bg-dark border border-secondary-subtle small">
+                    <p class="fw-semibold mb-1">Guía rápida de uso</p>
+                    <ol class="mb-0 ps-3 text-secondary">
+                        <li>Elige el tema en las pestañas de abajo.</li>
+                        <li>Lee el enunciado y el modelo.</li>
+                        <li>Ajusta parámetros si quieres y presiona <em>Calcular</em>.</li>
+                        <li>Analiza la tabla de iteraciones y la gráfica.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTONES DE SECCIÓN -->
+    <section class="mb-3">
+        <div class="d-flex flex-wrap gap-2">
+            <button
+                type="button"
+                class="btn btn-outline-light btn-sm nav-section-btn active"
+                data-target="roots-section"
+            >
+                1. Raíces de ecuaciones
+            </button>
+            <button
+                type="button"
+                class="btn btn-outline-light btn-sm nav-section-btn"
+                data-target="systems-section"
+            >
+                2. Sistemas lineales
+            </button>
+            <button
+                type="button"
+                class="btn btn-outline-light btn-sm nav-section-btn"
+                data-target="ode-section"
+            >
+                3. EDO – Euler &amp; Heun
+            </button>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN 1: RAÍCES ========== -->
+    <section id="roots-section" class="section-page active">
+        <div class="card bg-dark border-secondary shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="h4 mb-3">Raíces de ecuaciones – Punto de equilibrio</h2>
+
+                <h5 class="h6 text-info mb-2">Enunciado</h5>
+                <p class="small text-secondary">
+                    Una empresa vende <strong>poleras personalizadas</strong> a
+                    <strong>50 Bs</strong> por unidad. El costo variable de producción
+                    es de <strong>30 Bs</strong> por polera y los costos fijos mensuales
+                    son de <strong>1000 Bs</strong>. Se desea conocer
+                    <strong>cuántas poleras debe vender al mes</strong> para llegar al
+                    <strong>punto de equilibrio</strong> (no ganancia, no pérdida).
+                </p>
+
+                <h5 class="h6 text-info mb-2 mt-3">Modelo matemático</h5>
+                <ul class="small text-secondary mb-2">
+                    <li>Ingreso: \( I(x) = 50x \)</li>
+                    <li>Costo total: \( C(x) = 1000 + 30x \)</li>
+                    <li>Beneficio: \( B(x) = I(x) - C(x) = 20x - 1000 \)</li>
+                    <li>Buscamos la raíz de \( f(x) = 20x - 1000 = 0 \).</li>
+                </ul>
+
+                <h5 class="h6 text-info mb-2 mt-3">Solución exacta</h5>
+                <p class="small text-secondary mb-0">
+                    Resolviendo \( 20x - 1000 = 0 \) se obtiene:
+                    <strong>x = 50</strong>. Es decir, la empresa debe vender
+                    <strong>50 poleras al mes</strong> para llegar al punto de equilibrio.
+                </p>
+            </div>
+        </div>
+
+        <!-- Simulación numérica -->
+        <div class="card bg-dark border-secondary shadow-sm mb-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between flex-wrap gap-2 align-items-center mb-2">
+                    <h3 class="h6 mb-0">Simulación numérica de la raíz</h3>
+                    <button
+                        type="button"
+                        id="roots-load-example"
+                        class="btn btn-outline-info btn-sm"
+                    >
+                        Cargar datos de ejemplo
+                    </button>
+                </div>
+
+                <form id="roots-form" class="small">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">
+                                f(x)
+                                <input
+                                    type="text"
+                                    id="roots-fx"
+                                    class="form-control form-control-sm"
+                                    placeholder="Ej: 20*x - 1000"
+                                    required
+                                />
+                            </label>
+                            <div class="form-text text-muted">
+                                Puedes usar funciones de <code>Math</code>:
+                                sin(x), cos(x), exp(x), etc.
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">
+                                Método
+                                <select id="roots-method" class="form-select form-select-sm">
+                                    <option value="bisection">Bisección</option>
+                                    <option value="newton">Newton-Raphson</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">
+                                Tolerancia
+                                <input
+                                    type="number"
+                                    step="any"
+                                    id="roots-tol"
+                                    class="form-control form-control-sm"
+                                    value="0.000001"
+                                />
+                            </label>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">
+                                Máx. iteraciones
+                                <input
+                                    type="number"
+                                    id="roots-maxiter"
+                                    class="form-control form-control-sm"
+                                    value="50"
+                                />
+                            </label>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">
+                                Intervalo [a, b] (Bisección)
+                            </label>
+                            <div class="input-group input-group-sm mb-1">
+                                <span class="input-group-text">a</span>
+                                <input
+                                    type="number"
+                                    step="any"
+                                    id="roots-a"
+                                    class="form-control"
+                                />
+                                <span class="input-group-text">b</span>
+                                <input
+                                    type="number"
+                                    step="any"
+                                    id="roots-b"
+                                    class="form-control"
+                                />
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">
+                                x₀ (Newton-Raphson)
+                                <input
+                                    type="number"
+                                    step="any"
+                                    id="roots-x0"
+                                    class="form-control form-control-sm"
+                                />
+                            </label>
+                        </div>
+
+                        <div class="col-12">
+                            <button
+                                type="submit"
+                                class="btn btn-primary btn-sm"
+                            >
+                                Calcular raíz
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <div
+                    id="roots-output"
+                    class="alert alert-dark border-secondary mt-3 mb-0 small"
+                ></div>
+            </div>
+        </div>
+
+        <!-- Tabla + gráfica -->
+        <div class="row g-3 mb-4">
+            <div class="col-lg-7">
+                <div class="card bg-dark border-secondary shadow-sm h-100">
+                    <div class="card-body small">
+                        <h4 class="h6 mb-2">Tabla de iteraciones</h4>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-dark table-striped align-middle mb-0">
+                                <thead id="roots-table-head"></thead>
+                                <tbody id="roots-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card bg-dark border-secondary shadow-sm h-100">
+                    <div class="card-body small">
+                        <h4 class="h6 mb-2">Gráfica de f(x) y raíz aproximada</h4>
+                        <div style="height:260px;">
+                            <canvas id="roots-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN 2: SISTEMAS LINEALES ========== -->
+    <section id="systems-section" class="section-page">
+        <div class="card bg-dark border-secondary shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="h4 mb-3">Sistemas lineales – Plan de producción</h2>
+
+                <h5 class="h6 text-info mb-2">Enunciado</h5>
+                <p class="small text-secondary">
+                    Una pequeña fábrica produce tres tipos de paquetes de construcción:
+                    <strong>A</strong>, <strong>B</strong> y <strong>C</strong>.
+                    Cada paquete utiliza horas de trabajo en tres máquinas:
+                    <strong>Corte</strong>, <strong>Ensamblado</strong> y
+                    <strong>Acabado</strong>. En un turno se dispone de:
+                    <strong>7 h</strong> en Corte, <strong>18 h</strong> en Ensamblado
+                    y <strong>17 h</strong> en Acabado.
+                </p>
+                <p class="small text-secondary mb-1">
+                    Las horas necesarias por cada paquete son:
+                </p>
+                <div class="table-responsive small mb-2">
+                    <table class="table table-sm table-dark table-bordered mb-0">
+                        <thead>
+                            <tr>
+                                <th>Máquina</th>
+                                <th>Paquete A</th>
+                                <th>Paquete B</th>
+                                <th>Paquete C</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Corte</td>
+                                <td>3 h</td>
+                                <td>1 h</td>
+                                <td>1 h</td>
+                            </tr>
+                            <tr>
+                                <td>Ensamblado</td>
+                                <td>1 h</td>
+                                <td>4 h</td>
+                                <td>2 h</td>
+                            </tr>
+                            <tr>
+                                <td>Acabado</td>
+                                <td>0 h</td>
+                                <td>2 h</td>
+                                <td>5 h</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="small text-secondary mb-0">
+                    Se desea determinar las cantidades \(x_1, x_2, x_3\) de paquetes
+                    A, B y C que se deben producir para usar exactamente las horas
+                    disponibles en cada máquina.
+                </p>
+
+                <h5 class="h6 text-info mb-2 mt-3">Modelo matemático</h5>
+                <p class="small text-secondary mb-2">
+                    El problema se modela como el sistema:
+                </p>
+                <pre class="small bg-black rounded-3 p-2 text-secondary mb-2">
+3x₁ + 1x₂ + 1x₃ =  7   (Corte)
+1x₁ + 4x₂ + 2x₃ = 18   (Ensamblado)
+0x₁ + 2x₂ + 5x₃ = 17   (Acabado)
+                </pre>
+                <p class="small text-secondary mb-0">
+                    En forma matricial: \(A\mathbf{x} = \mathbf{b}\), donde
+                    \(A\) es la matriz de coeficientes, \(\mathbf{x}\) el vector
+                    de cantidades y \(\mathbf{b}\) el vector de horas disponibles.
+                </p>
+
+                <h5 class="h6 text-info mb-2 mt-3">Solución exacta</h5>
+                <p class="small text-secondary mb-0">
+                    Resolviendo el sistema de forma exacta se obtiene:
+                    \(x_1 \approx 0.5333\), \(x_2 \approx 3.3333\),
+                    \(x_3 \approx 2.0667\).
+                </p>
+            </div>
+        </div>
+
+        <!-- Simulación numérica -->
+        <div class="card bg-dark border-secondary shadow-sm mb-3">
+            <div class="card-body small">
+                <div class="d-flex justify-content-between flex-wrap gap-2 align-items-center mb-2">
+                    <h3 class="h6 mb-0">Simulación numérica (Gauss-Seidel)</h3>
+                    <button
+                        type="button"
+                        id="systems-load-example"
+                        class="btn btn-outline-info btn-sm"
+                    >
+                        Cargar sistema de ejemplo
+                    </button>
+                </div>
+
+                <form id="systems-form">
+                    <div class="row g-3">
+                        <div class="col-lg-6">
+                            <p class="mb-1 fw-semibold">Matriz A (3×3)</p>
+                            <div class="row row-cols-3 g-1">
+                                <div class="col">
+                                    <input type="number" step="any" id="a11"
+                                           class="form-control form-control-sm" />
+                                </div>
+                                <div class="col">
+                                    <input type="number" step="any" id="a12"
+                                           class="form-control form-control-sm" />
+                                </div>
+                                <div class="col">
+                                    <input type="number" step="any" id="a13"
+                                           class="form-control form-control-sm" />
+                                </div>
+
+                                <div class="col">
+                                    <input type="number" step="any" id="a21"
+                                           class="form-control form-control-sm" />
+                                </div>
+                                <div class="col">
+                                    <input type="number" step="any" id="a22"
+                                           class="form-control form-control-sm" />
+                                </div>
+                                <div class="col">
+                                    <input type="number" step="any" id="a23"
+                                           class="form-control form-control-sm" />
+                                </div>
+
+                                <div class="col">
+                                    <input type="number" step="any" id="a31"
+                                           class="form-control form-control-sm" />
+                                </div>
+                                <div class="col">
+                                    <input type="number" step="any" id="a32"
+                                           class="form-control form-control-sm" />
+                                </div>
+                                <div class="col">
+                                    <input type="number" step="any" id="a33"
+                                           class="form-control form-control-sm" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3">
+                            <p class="mb-1 fw-semibold">Vector b</p>
+                            <div class="vstack gap-1">
+                                <input type="number" step="any" id="b1"
+                                       class="form-control form-control-sm" />
+                                <input type="number" step="any" id="b2"
+                                       class="form-control form-control-sm" />
+                                <input type="number" step="any" id="b3"
+                                       class="form-control form-control-sm" />
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3">
+                            <p class="mb-1 fw-semibold">Valores iniciales x⁽⁰⁾</p>
+                            <div class="vstack gap-1 mb-2">
+                                <input type="number" step="any" id="x1_0"
+                                       class="form-control form-control-sm" value="0" />
+                                <input type="number" step="any" id="x2_0"
+                                       class="form-control form-control-sm" value="0" />
+                                <input type="number" step="any" id="x3_0"
+                                       class="form-control form-control-sm" value="0" />
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">
+                                Tolerancia
+                                <input
+                                    type="number"
+                                    step="any"
+                                    id="systems-tol"
+                                    class="form-control form-control-sm"
+                                    value="0.0001"
+                                />
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">
+                                Máx. iteraciones
+                                <input
+                                    type="number"
+                                    id="systems-maxiter"
+                                    class="form-control form-control-sm"
+                                    value="50"
+                                />
+                            </label>
+                        </div>
+
+                        <div class="col-12">
+                            <button
+                                type="submit"
+                                class="btn btn-primary btn-sm"
+                            >
+                                Resolver sistema
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <div
+                    id="systems-output"
+                    class="alert alert-dark border-secondary mt-3 mb-0 small"
+                ></div>
+            </div>
+        </div>
+
+        <!-- Tabla de iteraciones -->
+        <div class="card bg-dark border-secondary shadow-sm mb-4">
+            <div class="card-body small">
+                <h4 class="h6 mb-2">Tabla de iteraciones (Gauss-Seidel)</h4>
+                <div class="table-responsive">
+                    <table class="table table-sm table-dark table-striped align-middle mb-0">
+                        <thead id="systems-table-head"></thead>
+                        <tbody id="systems-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN 3: EDO ========== -->
+    <section id="ode-section" class="section-page">
+        <div class="card bg-dark border-secondary shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="h4 mb-3">EDO – Enfriamiento de un café</h2>
+
+                <h5 class="h6 text-info mb-2">Enunciado</h5>
+                <p class="small text-secondary">
+                    Un café se sirve a <strong>90 °C</strong> en una habitación con
+                    temperatura ambiente de <strong>25 °C</strong>. Se sabe que el
+                    enfriamiento sigue la <strong>ley de enfriamiento de Newton</strong>:
+                    la rapidez de cambio de la temperatura es proporcional a la diferencia
+                    entre la temperatura del cuerpo y la del ambiente.
+                </p>
+                <p class="small text-secondary mb-0">
+                    Supón una constante de enfriamiento \(k = 0.1\ \text{min}^{-1}\),
+                    y estudia cómo evoluciona la temperatura del café en los primeros
+                    minutos, comparando los métodos de <strong>Euler</strong> y
+                    <strong>Heun</strong>.
+                </p>
+
+                <h5 class="h6 text-info mb-2 mt-3">Modelo matemático</h5>
+                <ul class="small text-secondary mb-2">
+                    <li>EDO: \( y'(t) = -0.1\,(y - 25) \)</li>
+                    <li>Condición inicial: \( y(0) = 90 \)</li>
+                    <li>
+                        Solución exacta:
+                        \( y(t) = 25 + 65 e^{-0.1 t} \)
+                    </li>
+                </ul>
+                <p class="small text-secondary mb-0">
+                    Se aproximará la solución con paso \(h\) usando Euler y Heun, y se
+                    comparará con la solución exacta.
+                </p>
+            </div>
+        </div>
+
+        <!-- Simulación numérica -->
+        <div class="card bg-dark border-secondary shadow-sm mb-3">
+            <div class="card-body small">
+                <div class="d-flex justify-content-between flex-wrap gap-2 align-items-center mb-2">
+                    <h3 class="h6 mb-0">Simulación numérica (Euler / Heun)</h3>
+                    <button
+                        type="button"
+                        id="ode-load-example"
+                        class="btn btn-outline-info btn-sm"
+                    >
+                        Cargar ejemplo de enfriamiento
+                    </button>
+                </div>
+
+                <form id="ode-form">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">
+                                f(t, y)
+                                <input
+                                    type="text"
+                                    id="ode-f"
+                                    class="form-control form-control-sm"
+                                    placeholder="Ej: -0.1*(y - 25)"
+                                    required
+                                />
+                            </label>
+                            <div class="form-text text-muted">
+                                Ejemplo: <code>-0.1*(y - 25)</code>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">
+                                y<sub>exacta</sub>(t) (opcional)
+                                <input
+                                    type="text"
+                                    id="ode-yexact"
+                                    class="form-control form-control-sm"
+                                    placeholder="Ej: 25 + 65*exp(-0.1*t)"
+                                />
+                            </label>
+                            <div class="form-text text-muted">
+                                Si defines la solución exacta, se calcula el error numérico.
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">
+                                t₀
+                                <input
+                                    type="number"
+                                    step="any"
+                                    id="ode-t0"
+                                    class="form-control form-control-sm"
+                                    value="0"
+                                />
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">
+                                y₀
+                                <input
+                                    type="number"
+                                    step="any"
+                                    id="ode-y0"
+                                    class="form-control form-control-sm"
+                                    value="90"
+                                />
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">
+                                Paso h
+                                <input
+                                    type="number"
+                                    step="any"
+                                    id="ode-h"
+                                    class="form-control form-control-sm"
+                                    value="1"
+                                />
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">
+                                Número de pasos N
+                                <input
+                                    type="number"
+                                    id="ode-n"
+                                    class="form-control form-control-sm"
+                                    value="5"
+                                />
+                            </label>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">
+                                Método
+                                <select
+                                    id="ode-method"
+                                    class="form-select form-select-sm"
+                                >
+                                    <option value="euler">Euler</option>
+                                    <option value="heun">Heun (mejorado)</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <div class="col-12">
+                            <button
+                                type="submit"
+                                class="btn btn-primary btn-sm"
+                            >
+                                Resolver EDO
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <div
+                    id="ode-output"
+                    class="alert alert-dark border-secondary mt-3 mb-0 small"
+                ></div>
+            </div>
+        </div>
+
+        <!-- Tabla + gráfica -->
+        <div class="row g-3 mb-4">
+            <div class="col-lg-7">
+                <div class="card bg-dark border-secondary shadow-sm h-100">
+                    <div class="card-body small">
+                        <h4 class="h6 mb-2">Tabla de valores</h4>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-dark table-striped align-middle mb-0">
+                                <thead id="ode-table-head"></thead>
+                                <tbody id="ode-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card bg-dark border-secondary shadow-sm h-100">
+                    <div class="card-body small">
+                        <h4 class="h6 mb-2">Gráfica y(t)</h4>
+                        <div style="height:260px;">
+                            <canvas id="ode-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="text-center text-secondary small pb-3">
+    NumLab Web – Proyecto final de Métodos Numéricos
+</footer>
+
+<!-- Bootstrap JS -->
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Módulos JS -->
+<script src="js/roots.js"></script>
+<script src="js/systems.js"></script>
+<script src="js/ode.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
